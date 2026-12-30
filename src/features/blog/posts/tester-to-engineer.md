@@ -3,10 +3,7 @@ title: "From tester to engineer"
 description: "From phone repair kiosks to software engineer, and why I did the work before I had the title."
 date: 2026-12-28
 tags: ["career", "testing"]
-placeholder: true
 ---
-
-> Draft for Andy's review. Written from his own telling of the story.
 
 I didn't come into software the usual way. If you're a tester wondering whether you can make the jump, or you're just here to see who I am, this is how it actually went.
 
