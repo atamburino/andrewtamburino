@@ -9,6 +9,7 @@ export const site = {
   nav: [
     { label: 'Writing', href: '/writing/' },
     { label: 'About', href: '/about/' },
+    { label: 'Contact', href: '/contact/' },
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/atamburino' },

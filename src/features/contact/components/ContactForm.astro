@@ -1,0 +1,170 @@
+---
+// The form posts to the Cloudflare Pages Function at /api/contact (see functions/api/contact.ts).
+// Spam protection: Cloudflare Turnstile (when PUBLIC_TURNSTILE_SITE_KEY is set) plus a hidden honeypot field.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+
+<form class="card contact" id="contact-form" method="post" action="/api/contact" novalidate>
+  <div class="field">
+    <label for="contact-name">Name</label>
+    <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error" />
+    <p class="error" id="contact-name-error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="contact-email">Email</label>
+    <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="contact-email-error" />
+    <p class="error" id="contact-email-error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="contact-message">Message</label>
+    <textarea id="contact-message" name="message" rows="6" required maxlength="5000" aria-describedby="contact-message-error"></textarea>
+    <p class="error" id="contact-message-error" aria-live="polite"></p>
+  </div>
+
+  <!-- Honeypot: people never see this field, bots tend to fill it in. -->
+  <div class="hp" aria-hidden="true">
+    <label for="contact-company">Company</label>
+    <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {siteKey ? <div class="cf-turnstile" data-sitekey={siteKey} data-theme="auto" /> : null}
+
+  <div class="actions">
+    <button class="pill" type="submit">Send message</button>
+    <p class="status" id="contact-status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('contact-status');
+
+  const fields = {
+    name: { input: 'contact-name', message: 'Add your name.' },
+    email: { input: 'contact-email', message: 'Add an email address I can reply to.' },
+    message: { input: 'contact-message', message: 'Write a message first.' },
+  } as const;
+
+  function validate(): boolean {
+    let ok = true;
+    for (const { input, message } of Object.values(fields)) {
+      const el = document.getElementById(input) as HTMLInputElement | HTMLTextAreaElement;
+      const error = document.getElementById(`${input}-error`)!;
+      const valid = el.value.trim() !== '' && el.checkValidity();
+      error.textContent = valid ? '' : message;
+      el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      if (!valid) ok = false;
+    }
+    return ok;
+  }
+
+  form?.addEventListener('input', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.id) {
+      const error = document.getElementById(`${target.id}-error`);
+      if (error) error.textContent = '';
+    }
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status || !validate()) return;
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok) {
+        form.reset();
+        status.textContent = "Thanks, your message is on its way. I'll get back to you soon.";
+      } else {
+        status.textContent = result.error ?? "Something went wrong and your message didn't send. Please try again.";
+      }
+    } catch {
+      status.textContent = "Couldn't reach the server, so your message didn't send. Please try again.";
+    } finally {
+      button.disabled = false;
+      (window as any).turnstile?.reset?.();
+    }
+  });
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(var(--space-6), 3vw, var(--space-8));
+    max-width: var(--prose);
+  }
+  .field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  label {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  input,
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0.7rem 0.9rem;
+    width: 100%;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+  [aria-invalid='true'] {
+    border-color: #d93b3b;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .error {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: var(--text-sm);
+    color: #d93b3b;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  button.pill {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--text-sm);
+  }
+  button.pill:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    margin: 0;
+    color: var(--color-muted);
+  }
+</style>

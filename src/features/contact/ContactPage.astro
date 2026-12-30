@@ -1,0 +1,18 @@
+---
+import Base from '@shared/layouts/Base.astro';
+import ContactForm from './components/ContactForm.astro';
+---
+
+<Base title="Contact" description="Get in touch with Andrew Tamburino.">
+  <h1 data-reveal>
+    Say hello.
+    <span class="soft">Questions, speaking, or just to talk shop.</span>
+  </h1>
+  <ContactForm />
+</Base>
+
+<style>
+  h1 .soft {
+    display: block;
+  }
+</style>

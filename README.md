@@ -22,6 +22,9 @@ src/
       posts.ts            getPosts(), URLs, date format
       components/         PostCard, PostList
       PostLayout.astro
+    contact/
+      ContactPage.astro
+      components/         ContactForm (posts to functions/api/contact.ts)
     about/
       about.md            the About page copy
       components/         ConnectLinks
@@ -41,6 +44,20 @@ public/                   favicon, robots.txt, and later resume.pdf and wallpape
 - **New look:** change `src/shared/theme/tokens.css`. Features only use the tokens.
 
 Posts with `placeholder: true` show a "Placeholder" badge. Posts with `draft: true` only show in `npm run dev`.
+
+## Contact form
+
+`/contact/` posts to a Cloudflare Pages Function in `functions/api/contact.ts`, which checks Cloudflare Turnstile and emails the message through [Resend](https://resend.com). Nothing secret is in the code. Set these in Cloudflare Pages > Settings > Environment variables:
+
+| Variable                     | What it is                                                        |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `PUBLIC_TURNSTILE_SITE_KEY`  | Turnstile site key (public, used at build time to show the widget) |
+| `TURNSTILE_SECRET_KEY`       | Turnstile secret key (encrypt it)                                 |
+| `RESEND_API_KEY`             | Resend API key (encrypt it)                                       |
+| `CONTACT_TO_EMAIL`           | The inbox messages go to                                          |
+| `CONTACT_FROM_EMAIL`         | Sender on a domain verified in Resend, like `Website <hello@andrewtamburino.com>` |
+
+Until they're set, the form shows a friendly "not set up yet" message instead of sending. A hidden honeypot field also drops simple bots.
 
 ## Deploy (Cloudflare Pages)
 
