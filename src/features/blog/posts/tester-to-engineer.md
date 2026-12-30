@@ -10,13 +10,11 @@ placeholder: true
 
 I didn't come into software the usual way. If you're a tester wondering whether you can make the jump, or you're just here to see who I am, this is how it actually went.
 
-## Phone repair in the mall
+## Phone repair, then a job that wasn't quite code
 
 Before any of this, I ran phone repair kiosks in malls. People brought in cracked screens, dead batteries and phones that "just stopped working." Every repair was really a debugging problem. You form a guess, test it, rule things out and keep going until you find the real problem.
 
 I didn't know it then, but that's where my testing instincts came from.
-
-## Back to school, and a job that wasn't quite code
 
 As I got older, I knew I wanted to finish what I started, so I went back and got my degree. Then I went looking for software jobs.
 
@@ -32,13 +30,11 @@ Within six months I was the number one rep in my whole business unit. I'd been o
 
 That mattered more than the ranking. My leadership knew I worked hard, so when I told them I wanted something bigger, they helped me get there.
 
-## Choosing testing, mostly out of fear
+## Choosing testing, then putting in the extra hour
 
 I applied for a tester role. The team I met said, "You've got engineering experience. Why not just be a software engineer?"
 
 They were right, but I was scared I wouldn't perform. Testing felt safer, so that's what I chose. I ended up on a team with an amazing manager who brought me on as their test engineer.
-
-## The extra hour
 
 I wanted to be useful from day one. Most nights I'd spend an extra hour or so making sure I really understood everything I was touching, so that when it counted, I knew what I was looking at.
 
@@ -52,8 +48,6 @@ As AI tools got better, my part of the company found that testers could write pr
 
 Before I was officially an engineer, I was already pulling engineering cards and getting them reviewed. When I interviewed for an SE1 role, I prepped the fundamentals: SOLID principles, C#, what a 200, 404 or 500 actually means. My own team interviewed me, and it felt easy, because we already trusted each other. The only question left was whether they could trust my engineering work, and I'd already been doing it.
 
-## What I'd tell another tester
-
-Companies usually want to see you doing the job before they give you the title. That isn't unfair. It protects you. If you get a role you can't do yet, it ends badly for everyone. If you've already shown you can do it, the promotion is the easy part.
+If you're a tester thinking about making the jump, here's what I'd tell you. Companies usually want to see you doing the job before they give you the title. That isn't unfair. It protects you. If you get a role you can't do yet, it ends badly for everyone. If you've already shown you can do it, the promotion is the easy part.
 
 So do the work first. Put in the extra hour. Be honest about what you don't know, and go learn it. Your testing background helps, because you already know how software breaks.
