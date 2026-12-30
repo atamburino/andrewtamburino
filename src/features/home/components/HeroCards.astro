@@ -11,8 +11,8 @@ interface Props {
 
 const { latest } = Astro.props;
 
-// The words that cycle in the intro card. Keep them short.
-const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wallpapers.'];
+// Who Andrew is, one at a time. Keep it at five so the ticker keyframes line up.
+const words = ['father.', 'software engineer.', 'tester.', 'gamer.', 'grad student.'];
 ---
 
 <section class="hero">
@@ -38,7 +38,7 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
     <span class="tag-plain mono">Software engineer · Atlanta area</span>
     <h1 data-reveal>
       I'm Andrew.<br />
-      I build
+      I'm a
       <span class="sr-only">{words.join(', ')}</span>
       <span class="ticker accent" data-no-split>
         <span class="ticker-track" aria-hidden="true">
