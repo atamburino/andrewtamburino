@@ -9,7 +9,7 @@ const { post } = Astro.props;
 const { title, description, date, placeholder } = post.data;
 ---
 
-<a class="row" href={postUrl(post)}>
+<a class="row" href={postUrl(post)} data-rise>
   <time class="mono" datetime={date.toISOString()}>{formatDate(date)}</time>
   <span class="text">
     <span class="title">{title}</span>

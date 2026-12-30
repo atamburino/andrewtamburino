@@ -9,7 +9,7 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-<div class="card list">
+<div class="card list" data-rise-group>
   {posts.length === 0 ? <p class="empty">Nothing here yet.</p> : posts.map((post) => <PostCard post={post} />)}
 </div>
 

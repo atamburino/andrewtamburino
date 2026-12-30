@@ -180,3 +180,19 @@ img {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Motion: masked word reveal and scroll-in rise (see shared/scripts/motion.ts). */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word {
+  display: inline-block;
+}
+.motion-pending [data-reveal],
+.motion-pending [data-rise] {
+  visibility: hidden;
+}

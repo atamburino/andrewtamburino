@@ -29,21 +29,21 @@
   --wide: 78rem;
   --measure: 40rem;
 
-  --color-bg: #eef1f4;
+  --color-bg: #edf0f5;
   --color-card: #ffffff;
   --color-text: #0d1117;
   --color-muted: #77808f;
   --color-border: #dde2e8;
-  --color-accent: #3355ff;
+  --color-accent: #2f4dff;
   --color-pill: #0d1117;
   --color-pill-text: #eef1f4;
 
   /* Fallback field under the iridescent card (and for no WebGL). */
   --gradient-field:
-    radial-gradient(at 15% 10%, #cfeffa 0, transparent 55%),
-    radial-gradient(at 85% 20%, #b9ccff 0, transparent 52%),
-    radial-gradient(at 80% 95%, #d6f5ea 0, transparent 55%),
-    #c7dbf7;
+    radial-gradient(at 18% 12%, #34e0cf 0, transparent 45%),
+    radial-gradient(at 85% 80%, #1a1c6b 0, transparent 55%),
+    #2f4dff;
+  --on-gradient: #ffffff;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
@@ -58,9 +58,8 @@
     --color-pill: #e9edf3;
     --color-pill-text: #0b0d11;
     --gradient-field:
-      radial-gradient(at 15% 10%, #1b4a5e 0, transparent 55%),
-      radial-gradient(at 85% 20%, #26346e 0, transparent 52%),
-      radial-gradient(at 80% 95%, #1d4a40 0, transparent 55%),
-      #18233d;
+      radial-gradient(at 18% 12%, #23a89e 0, transparent 45%),
+      radial-gradient(at 85% 80%, #0d0f3d 0, transparent 55%),
+      #2138c7;
   }
 }

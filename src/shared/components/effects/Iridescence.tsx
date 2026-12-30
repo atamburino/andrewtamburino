@@ -1,5 +1,5 @@
 // Iridescence background, adapted from React Bits (reactbits.dev, MIT + Commons Clause).
-// Changes: light and dark colours, a still frame when the viewer prefers reduced motion,
+// Changes: the pattern is mapped onto three brand colours (deep, mid, highlight) instead of a pastel tint, a still frame when the viewer prefers reduced motion,
 // pauses while off screen, and fills its parent so a CSS gradient can sit underneath as a fallback.
 import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
 import { useEffect, useRef } from 'react';
@@ -17,7 +17,9 @@ void main() {
 const fragmentShader = `
 precision highp float;
 uniform float uTime;
-uniform vec3 uColor;
+uniform vec3 uDeep;
+uniform vec3 uMid;
+uniform vec3 uHigh;
 uniform vec3 uResolution;
 uniform vec2 uMouse;
 uniform float uAmplitude;
@@ -35,26 +37,28 @@ void main() {
   }
   d += uTime * 0.5 * uSpeed;
   vec3 col = vec3(cos(uv * vec2(d, a)) * 0.6 + 0.4, cos(a + d) * 0.5 + 0.5);
-  col = cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5) * uColor;
-  gl_FragColor = vec4(col, 1.0);
+  col = cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5);
+  float t = smoothstep(0.6, 0.98, dot(col, vec3(0.3333)));
+  vec3 c = t < 0.55 ? mix(uDeep, uMid, t / 0.55) : mix(uMid, uHigh, (t - 0.55) / 0.45);
+  gl_FragColor = vec4(c, 1.0);
 }
 `;
 
 type RGB = [number, number, number];
+type Stops = [RGB, RGB, RGB];
 
 interface Props {
-  light?: RGB;
-  dark?: RGB;
+  light?: Stops;
+  dark?: Stops;
   speed?: number;
   amplitude?: number;
 }
 
-export default function Iridescence({
-  light = [0.78, 0.92, 1.0],
-  dark = [0.22, 0.32, 0.55],
-  speed = 0.6,
-  amplitude = 0.12,
-}: Props) {
+// Deep indigo, cobalt, aqua.
+const LIGHT: Stops = [[0.1, 0.11, 0.42], [0.18, 0.3, 1.0], [0.2, 0.88, 0.81]];
+const DARK: Stops = [[0.05, 0.06, 0.24], [0.13, 0.22, 0.78], [0.14, 0.66, 0.62]];
+
+export default function Iridescence({ light = LIGHT, dark = DARK, speed = 0.6, amplitude = 0.12 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,7 +80,9 @@ export default function Iridescence({
       fragment: fragmentShader,
       uniforms: {
         uTime: { value: 12 },
-        uColor: { value: new Color(...(darkQuery.matches ? dark : light)) },
+        uDeep: { value: new Color(0, 0, 0) },
+        uMid: { value: new Color(0, 0, 0) },
+        uHigh: { value: new Color(0, 0, 0) },
         uResolution: { value: new Color(1, 1, 1) },
         uMouse: { value: new Float32Array([0.5, 0.5]) },
         uAmplitude: { value: amplitude },
@@ -92,9 +98,13 @@ export default function Iridescence({
       render();
     };
     const setScheme = () => {
-      program.uniforms.uColor.value = new Color(...(darkQuery.matches ? dark : light));
+      const [deep, mid, high] = darkQuery.matches ? dark : light;
+      program.uniforms.uDeep.value = new Color(...deep);
+      program.uniforms.uMid.value = new Color(...mid);
+      program.uniforms.uHigh.value = new Color(...high);
       render();
     };
+    setScheme();
 
     gl.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
     ctn.appendChild(gl.canvas);

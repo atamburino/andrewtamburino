@@ -32,6 +32,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <script is:inline>
+      // Hide animated text until the motion script is ready, and never for more than 1.5s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-pending');
+        setTimeout(() => document.documentElement.classList.remove('motion-pending'), 1500);
+      }
+    </script>
   </head>
   <body>
     <div class="frame">
@@ -41,6 +48,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </main>
       <Footer />
     </div>
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
 

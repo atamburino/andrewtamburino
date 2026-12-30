@@ -18,11 +18,11 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
       <article class="card-gradient feature rise">
         <Iridescence client:visible />
         <span class="tag">Latest writing</span>
-        <h2>
+        <h2 data-reveal>
           {latest.data.title}
           <span class="soft-ink">{latest.data.description}</span>
         </h2>
-        <a class="pill" href={postUrl(latest)}>
+        <a class="pill pill-light" href={postUrl(latest)}>
           Read post
         </a>
       </article>
@@ -31,11 +31,11 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
 
   <article class="card intro rise rise-2">
     <span class="tag-plain mono">Software engineer · Atlanta area</span>
-    <h1>
+    <h1 data-reveal>
       I'm Andrew.<br />
       I build
       <span class="sr-only">{words.join(', ')}</span>
-      <span class="ticker accent">
+      <span class="ticker accent" data-no-split>
         <span class="ticker-track" aria-hidden="true">
           {words.map((word) => <span>{word}</span>)}
           <span>{words[0]}</span>
@@ -74,14 +74,24 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
     margin: 0;
     max-width: 22ch;
   }
+  .feature {
+    color: var(--on-gradient);
+  }
   .soft-ink {
     display: block;
-    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+    color: color-mix(in srgb, var(--on-gradient) 72%, transparent);
+  }
+  .pill-light {
+    background: var(--on-gradient);
+    color: #0d1117;
+  }
+  .pill-light:hover {
+    color: #0d1117;
   }
   .tag {
     padding: 0.3rem 0.8rem;
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-card) 55%, transparent);
+    background: color-mix(in srgb, var(--on-gradient) 18%, transparent);
     backdrop-filter: blur(6px);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
