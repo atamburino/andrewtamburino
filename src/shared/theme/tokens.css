@@ -29,40 +29,38 @@
   --wide: 78rem;
   --measure: 40rem;
 
-  --color-bg: #f4f4f1;
+  --color-bg: #eef1f4;
   --color-card: #ffffff;
-  --color-text: #161614;
-  --color-muted: #8b8b85;
-  --color-border: #e3e3de;
-  --color-accent: #e4572e;
-  --color-pill: #161614;
-  --color-pill-text: #f4f4f1;
+  --color-text: #0d1117;
+  --color-muted: #77808f;
+  --color-border: #dde2e8;
+  --color-accent: #3355ff;
+  --color-pill: #0d1117;
+  --color-pill-text: #eef1f4;
 
-  /* The soft gradient field used for feature cards. */
+  /* Fallback field under the iridescent card (and for no WebGL). */
   --gradient-field:
-    radial-gradient(at 12% 8%, #8fd6c8 0, transparent 55%),
-    radial-gradient(at 88% 18%, #a3b8f8 0, transparent 52%),
-    radial-gradient(at 82% 96%, #f6a273 0, transparent 55%),
-    radial-gradient(at 8% 92%, #cfdcf4 0, transparent 50%),
-    #b9c9ef;
+    radial-gradient(at 15% 10%, #cfeffa 0, transparent 55%),
+    radial-gradient(at 85% 20%, #b9ccff 0, transparent 52%),
+    radial-gradient(at 80% 95%, #d6f5ea 0, transparent 55%),
+    #c7dbf7;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #0e0e0d;
-    --color-card: #191917;
-    --color-text: #ecece8;
-    --color-muted: #8f8f89;
-    --color-border: #2a2a27;
-    --color-accent: #ff7a4d;
-    --color-pill: #ecece8;
-    --color-pill-text: #121211;
+    --color-bg: #0b0d11;
+    --color-card: #151820;
+    --color-text: #e9edf3;
+    --color-muted: #8a93a3;
+    --color-border: #262b35;
+    --color-accent: #8ea2ff;
+    --color-pill: #e9edf3;
+    --color-pill-text: #0b0d11;
     --gradient-field:
-      radial-gradient(at 12% 8%, #1f6b63 0, transparent 55%),
-      radial-gradient(at 88% 18%, #34428f 0, transparent 52%),
-      radial-gradient(at 82% 96%, #a9532c 0, transparent 55%),
-      radial-gradient(at 8% 92%, #263654 0, transparent 50%),
-      #1d2540;
+      radial-gradient(at 15% 10%, #1b4a5e 0, transparent 55%),
+      radial-gradient(at 85% 20%, #26346e 0, transparent 52%),
+      radial-gradient(at 80% 95%, #1d4a40 0, transparent 55%),
+      #18233d;
   }
 }

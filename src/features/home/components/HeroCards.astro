@@ -1,5 +1,6 @@
 ---
 import { postUrl, type PostEntry } from '@features/blog/posts';
+import Iridescence from '@shared/components/effects/Iridescence';
 
 interface Props {
   latest?: PostEntry;
@@ -15,6 +16,7 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
   {
     latest && (
       <article class="card-gradient feature rise">
+        <Iridescence client:visible />
         <span class="tag">Latest writing</span>
         <h2>
           {latest.data.title}
