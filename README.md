@@ -40,10 +40,11 @@ public/                   favicon, robots.txt, and later resume.pdf and wallpape
 ```
 
 - **New post:** add a Markdown file to `src/features/blog/posts/`.
+- **Post shape:** a short `title` (the hook), a one-line `description` with the takeaway that doesn't restate the title (it shows under the title, on the home card, in the Writing list, RSS and link previews), then plain `##` headings that each say something new.
 - **New feature (wallpapers, builds, uses):** add a folder under `src/features/` and one route in `src/pages/`.
 - **New look:** change `src/shared/theme/tokens.css`. Features only use the tokens.
 
-Posts with `placeholder: true` show a "Placeholder" badge. Posts with `draft: true` only show in `npm run dev`.
+Posts with `placeholder: true` show a "Draft" badge. Posts with `draft: true` only show in `npm run dev`.
 
 ## Contact form
 

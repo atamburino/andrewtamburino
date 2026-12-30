@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 // Every blog post must have these fields, or the build fails.
 export const postSchema = z.object({
   title: z.string(),
+  // One line under the title: the takeaway, not a recap of the title.
   description: z.string(),
   date: z.coerce.date(),
   tags: z.array(z.string()).default([]),

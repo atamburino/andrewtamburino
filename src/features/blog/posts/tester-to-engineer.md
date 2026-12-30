@@ -1,13 +1,13 @@
 ---
 title: "From tester to engineer"
-description: "From phone repair kiosks to software engineer, and why I did the work before I had the title."
+description: "Why I did the engineering work before I had the title."
 date: 2026-12-28
 tags: ["career", "testing"]
 ---
 
 I didn't come into software the usual way. If you're a tester wondering whether you can make the jump, or you're just here to see who I am, this is how it actually went.
 
-## Phone repair, then a job that wasn't quite code
+## Phone repair and a first code job
 
 Before any of this, I ran phone repair kiosks in malls. People brought in cracked screens, dead batteries and phones that "just stopped working." Every repair was really a debugging problem. You form a guess, test it, rule things out and keep going until you find the real problem.
 
@@ -19,7 +19,7 @@ My first one was a CRM engineer role at a church organization. It was good work 
 
 Then they cut the role to save money. It turned out to be a blessing.
 
-## Starting over in support
+## Support
 
 I landed at Cox, in customer support. It wasn't the job I'd pictured, but I was already good with customers, so I decided to work really hard at it.
 
@@ -27,7 +27,7 @@ Within six months I was the number one rep in my whole business unit. I'd been o
 
 That mattered more than the ranking. My leadership knew I worked hard, so when I told them I wanted something bigger, they helped me get there.
 
-## Choosing testing, then putting in the extra hour
+## Testing
 
 I applied for a tester role. The team I met said, "You've got engineering experience. Why not just be a software engineer?"
 
@@ -39,7 +39,7 @@ I used freeCodeCamp a lot. When Copilot first showed up, I asked it to explain t
 
 Selenium led to Playwright. I already had a bit of an obsession with React, and Playwright and React work well together. I knew JavaScript well, so I made myself learn TypeScript properly.
 
-## Doing the work before the title
+## Doing the work first
 
 As AI tools got better, my part of the company found that testers could write pretty good code, partly because we'd tested so much of it. I was one of the first test engineers to make that move.
 
