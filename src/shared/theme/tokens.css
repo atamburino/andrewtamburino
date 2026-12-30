@@ -33,11 +33,12 @@
   --color-bg: #edf0f5;
   --color-card: #ffffff;
   --color-text: #0d1117;
-  --color-muted: #77808f;
+  --color-muted: #5c6573;
   --color-border: #dde2e8;
   --color-accent: #2f4dff;
   --color-pill: #0d1117;
   --color-pill-text: #eef1f4;
+  --color-error: #c62f2f;
 
   /* Fallback field under the iridescent card (and for no WebGL). */
   --gradient-field:
@@ -58,6 +59,7 @@
     --color-accent: #8ea2ff;
     --color-pill: #e9edf3;
     --color-pill-text: #0b0d11;
+    --color-error: #ff6b6b;
     --gradient-field:
       radial-gradient(at 18% 12%, #23a89e 0, transparent 45%),
       radial-gradient(at 85% 80%, #0d0f3d 0, transparent 55%),

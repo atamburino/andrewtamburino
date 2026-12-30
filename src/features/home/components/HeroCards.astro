@@ -2,8 +2,9 @@
 import { postUrl, type PostEntry } from '@features/blog/posts';
 import GradientASCII from '@shared/components/effects/GradientASCII';
 
-// Deep indigo, cobalt, aqua, near-white: the site's own palette for the ASCII field.
-const asciiColors = ['#1a1c6b', '#2f4dff', '#34e0cf', '#f4fbff'];
+// Deep indigo, cobalt, aqua, soft periwinkle: the site's own palette for the ASCII field.
+// No near-white, and a navy scrim sits on top, so white text on the card stays above 4.5:1 (WCAG AA).
+const asciiColors = ['#1a1c6b', '#2f4dff', '#34e0cf', '#9fb0ff'];
 
 interface Props {
   latest?: PostEntry;
@@ -112,9 +113,17 @@ const tickerKeyframes = `@keyframes tick { ${steps} 100% { transform: translateY
     inset: 0;
     z-index: -1;
   }
+  /* Scrim: keeps the moving ASCII visible but dark enough under white text. */
+  .fx::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(6 9 32 / 0.6);
+    pointer-events: none;
+  }
   .soft-ink {
     display: block;
-    color: color-mix(in srgb, var(--on-gradient) 72%, transparent);
+    color: color-mix(in srgb, var(--on-gradient) 86%, transparent);
   }
   .pill-light {
     background: var(--on-gradient);

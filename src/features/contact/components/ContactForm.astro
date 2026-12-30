@@ -129,7 +129,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
     outline-offset: 1px;
   }
   [aria-invalid='true'] {
-    border-color: #d93b3b;
+    border-color: var(--color-error);
   }
   textarea {
     resize: vertical;
@@ -138,7 +138,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
     margin: 0;
     min-height: 1.2em;
     font-size: var(--text-sm);
-    color: #d93b3b;
+    color: var(--color-error);
   }
   .hp {
     position: absolute;
