@@ -49,14 +49,14 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: var(--space-2);
-    min-height: min(72vh, 44rem);
+    min-height: min(50vh, 28rem);
   }
   @media (max-width: 860px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
     }
     .hero > article {
-      min-height: 26rem;
+      min-height: 18rem;
     }
   }
   .hero > article {
@@ -85,7 +85,7 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
     font-size: var(--text-xs);
   }
   .ticker {
-    display: inline-block;
+    display: block;
     height: 1.15em;
     overflow: hidden;
     vertical-align: bottom;
