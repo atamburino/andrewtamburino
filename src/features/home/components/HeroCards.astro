@@ -25,7 +25,7 @@ const words = [
   'a grad student.',
 ];
 
-// Each word holds for most of its slot, then slides up. The extra last row repeats the first word so the loop is seamless.
+// Each word holds for most of its slot, then slides up. The last two rows repeat the first two words so the loop is seamless.
 const slot = 100 / words.length;
 const steps = words
   .map((_, i) => `${(i * slot).toFixed(2)}%, ${(i * slot + slot * 0.8).toFixed(2)}% { transform: translateY(-${(i * 1.15).toFixed(2)}em); }`)
@@ -58,13 +58,13 @@ const tickerKeyframes = `@keyframes tick { ${steps} 100% { transform: translateY
   <article class="card intro rise rise-2">
     <span class="tag-plain mono">Software engineer · Atlanta area</span>
     <h1 data-reveal>
-      I'm Andrew.<br />
-      I'm
+      I'm Andrew,
       <span class="sr-only">{words.join(', ')}</span>
       <span class="ticker accent" data-no-split>
         <span class="ticker-track" aria-hidden="true">
           {words.map((word) => <span>{word}</span>)}
           <span>{words[0]}</span>
+          <span>{words[1]}</span>
         </span>
       </span>
     </h1>
@@ -131,11 +131,14 @@ const tickerKeyframes = `@keyframes tick { ${steps} 100% { transform: translateY
     font-family: var(--font-mono);
     font-size: var(--text-xs);
   }
+  /* Two rows show: the current word, and the next one fading in below it. */
   .ticker {
     display: block;
-    height: 1.15em;
+    height: 2.3em;
     overflow: hidden;
-    vertical-align: bottom;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.28) 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.28) 62%, transparent 100%);
+    margin-bottom: -1.15em;
   }
   .ticker-track {
     display: flex;
