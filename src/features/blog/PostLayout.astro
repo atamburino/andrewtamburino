@@ -20,7 +20,7 @@ const { title, description, date, tags, placeholder } = post.data;
       <p class="mono">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         {tags.length > 0 && <span> · {tags.join(' · ')}</span>}
-        {placeholder && <span class="badge">Placeholder copy</span>}
+        {placeholder && <span class="badge">Draft</span>}
       </p>
     </header>
     <div class="prose">

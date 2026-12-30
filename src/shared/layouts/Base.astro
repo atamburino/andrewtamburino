@@ -58,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   .frame {
     max-width: var(--wide);
     margin-inline: auto;
-    padding-inline: clamp(var(--space-4), 4vw, var(--space-16));
+    padding-inline: clamp(var(--space-4), 3vw, var(--space-12));
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -70,6 +70,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   main.narrow {
     max-width: var(--measure);
     margin-inline: auto;
-    padding-top: var(--space-12);
+    padding-top: clamp(var(--space-4), 4vw, var(--space-12));
   }
 </style>

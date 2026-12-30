@@ -8,7 +8,7 @@ export const postSchema = z.object({
   tags: z.array(z.string()).default([]),
   // Hidden from the live site when true.
   draft: z.boolean().default(false),
-  // Marks starter copy that still needs Andy's real words.
+  // Marks a post still in draft for Andy's review. Shows a Draft badge.
   placeholder: z.boolean().default(false),
 });
 

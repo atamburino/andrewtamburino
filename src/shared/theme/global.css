@@ -31,6 +31,7 @@ h3 {
 
 h1 {
   font-size: var(--text-display);
+  text-wrap: balance;
   margin: 0 0 var(--space-6);
 }
 
@@ -127,7 +128,8 @@ img {
 }
 
 .prose {
-  font-size: 1.125rem;
+  max-width: var(--prose);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
   line-height: 1.7;
 }
 
