@@ -52,7 +52,7 @@ Posts with `placeholder: true` show a "Draft" badge. Posts with `draft: true` on
 
 | Variable                     | What it is                                                        |
 | ---------------------------- | ----------------------------------------------------------------- |
-| `PUBLIC_TURNSTILE_SITE_KEY`  | Turnstile site key (public, used at build time to show the widget) |
+| `PUBLIC_TURNSTILE_SITE_KEY`  | Optional. Turnstile site key; the live key is already the default in `ContactForm.astro` |
 | `TURNSTILE_SECRET_KEY`       | Turnstile secret key (encrypt it)                                 |
 | `RESEND_API_KEY`             | Resend API key (encrypt it)                                       |
 | `CONTACT_TO_EMAIL`           | The inbox messages go to                                          |

@@ -1,7 +1,8 @@
 ---
 // The form posts to the Cloudflare Pages Function at /api/contact (see functions/api/contact.ts).
 // Spam protection: Cloudflare Turnstile (when PUBLIC_TURNSTILE_SITE_KEY is set) plus a hidden honeypot field.
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+// The Turnstile site key is public, so it lives here as the default. Set PUBLIC_TURNSTILE_SITE_KEY at build time to override it.
+const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || '0x4AAAAAAHIuPxA2EY0qWZWZ';
 ---
 
 <form class="card contact" id="contact-form" method="post" action="/api/contact" novalidate>
