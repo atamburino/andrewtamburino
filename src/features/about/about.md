@@ -7,9 +7,9 @@ I'm a software engineer who started as an SDET, based in the Atlanta area and wo
 
 ## My story
 
-I didn't take the straight road. I started out running phone repair kiosks in malls, which is where I picked up my debugging and testing instincts. Later I went back to finish my degree and landed a CRM role at a church organization, where I read a lot of C# but didn't get to write much of it.
+I didn't start out in software. I began by running phone repair kiosks in malls, which is where I picked up my debugging and testing instincts. Later I went back to finish my degree and landed a CRM role at a church organization, where I read a lot of C# but didn't get to write much of it.
 
-When that role was cut, I joined Cox in customer support and worked my way to the top of my business unit's leaderboard within six months. My leadership helped me move into test engineering, and I put in an extra hour most nights making sure I really understood what I was touching. That's what got me to software engineer.
+When that role was cut, I joined Cox in customer support and became the number one rep in my business unit within six months. My leadership helped me move into test engineering, and I put in an extra hour most nights making sure I really understood what I was touching. That's what got me to software engineer.
 
 The full version is in [From tester to engineer](/writing/tester-to-engineer/).
 
