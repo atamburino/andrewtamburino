@@ -12,7 +12,18 @@ interface Props {
 const { latest } = Astro.props;
 
 // Who Andrew is, one at a time. Add or remove words freely: the ticker timing is built from this list.
-const words = ['father.', 'software engineer.', 'tester.', 'speaker.', 'gamer.', 'grad student.'];
+// Each word carries its own article so 'an AI builder' reads right.
+const words = [
+  'a father.',
+  'a software engineer.',
+  'a tester.',
+  'a mentor.',
+  'a systems thinker.',
+  'an AI builder.',
+  'a speaker.',
+  'a gamer.',
+  'a grad student.',
+];
 
 // Each word holds for most of its slot, then slides up. The extra last row repeats the first word so the loop is seamless.
 const slot = 100 / words.length;
@@ -48,7 +59,7 @@ const tickerKeyframes = `@keyframes tick { ${steps} 100% { transform: translateY
     <span class="tag-plain mono">Software engineer · Atlanta area</span>
     <h1 data-reveal>
       I'm Andrew.<br />
-      I'm a
+      I'm
       <span class="sr-only">{words.join(', ')}</span>
       <span class="ticker accent" data-no-split>
         <span class="ticker-track" aria-hidden="true">
