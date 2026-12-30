@@ -1,6 +1,9 @@
 ---
 import { postUrl, type PostEntry } from '@features/blog/posts';
-import Iridescence from '@shared/components/effects/Iridescence';
+import GradientASCII from '@shared/components/effects/GradientASCII';
+
+// Deep indigo, cobalt, aqua, near-white: the site's own palette for the ASCII field.
+const asciiColors = ['#1a1c6b', '#2f4dff', '#34e0cf', '#f4fbff'];
 
 interface Props {
   latest?: PostEntry;
@@ -16,7 +19,9 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
   {
     latest && (
       <article class="card-gradient feature rise">
-        <Iridescence client:visible />
+        <div class="fx" aria-hidden="true">
+          <GradientASCII client:visible colors={asciiColors} shape="horizon" fontFamily="'JetBrains Mono Variable', ui-monospace, monospace" />
+        </div>
         <span class="tag">Latest writing</span>
         <h2 data-reveal>
           {latest.data.title}
@@ -76,6 +81,15 @@ const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wa
   }
   .feature {
     color: var(--on-gradient);
+    background: radial-gradient(at 50% 120%, #2f4dff 0, transparent 60%), #060920;
+  }
+  .feature::after {
+    display: none;
+  }
+  .fx {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
   }
   .soft-ink {
     display: block;
