@@ -1,31 +1,36 @@
 ---
 import Base from '@shared/layouts/Base.astro';
+import HeroCards from '@features/home/components/HeroCards.astro';
 import PostList from '@features/blog/components/PostList.astro';
 import { getPosts } from '@features/blog/posts';
 
-const posts = (await getPosts()).slice(0, 5);
+const posts = await getPosts();
 ---
 
-<Base>
-  <section class="intro">
-    <h1>Hi, I'm Andrew.</h1>
-    <p>
-      Software engineer who started as an SDET. I write about testing, front end architecture and what I'm learning,
-      and I share the things I build. <a href="/about/">More about me</a>.
-    </p>
-  </section>
+<Base width="wide">
+  <HeroCards latest={posts[0]} />
 
-  <section>
-    <h2>Latest writing</h2>
-    <PostList posts={posts} />
-    <p><a href="/writing/">All writing →</a></p>
+  <section class="writing">
+    <div class="section-head">
+      <h2>Writing</h2>
+      <a class="mono" href="/writing/">All posts →</a>
+    </div>
+    <PostList posts={posts.slice(0, 5)} />
   </section>
 </Base>
 
 <style>
-  .intro p {
-    font-size: var(--text-lg);
-    color: var(--color-muted);
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: var(--space-16) 0 var(--space-4);
+    padding-inline: var(--space-2);
+  }
+  .section-head h2 {
     margin: 0;
+  }
+  .section-head a {
+    text-decoration: none;
   }
 </style>

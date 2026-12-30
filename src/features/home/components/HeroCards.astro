@@ -1,0 +1,115 @@
+---
+import { postUrl, type PostEntry } from '@features/blog/posts';
+
+interface Props {
+  latest?: PostEntry;
+}
+
+const { latest } = Astro.props;
+
+// The words that cycle in the intro card. Keep them short.
+const words = ['front ends.', 'test suites.', 'AI tools.', 'side projects.', 'wallpapers.'];
+---
+
+<section class="hero">
+  {
+    latest && (
+      <article class="card-gradient feature rise">
+        <span class="tag">Latest writing</span>
+        <h2>
+          {latest.data.title}
+          <span class="soft-ink">{latest.data.description}</span>
+        </h2>
+        <a class="pill" href={postUrl(latest)}>
+          Read post
+        </a>
+      </article>
+    )
+  }
+
+  <article class="card intro rise rise-2">
+    <span class="tag-plain mono">Software engineer · Atlanta area</span>
+    <h1>
+      I'm Andrew.<br />
+      I build
+      <span class="sr-only">{words.join(', ')}</span>
+      <span class="ticker accent">
+        <span class="ticker-track" aria-hidden="true">
+          {words.map((word) => <span>{word}</span>)}
+          <span>{words[0]}</span>
+        </span>
+      </span>
+    </h1>
+    <a class="pill" href="/about/">About me</a>
+  </article>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-2);
+    min-height: min(72vh, 44rem);
+  }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero > article {
+      min-height: 26rem;
+    }
+  }
+  .hero > article {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: clamp(var(--space-6), 3vw, var(--space-8));
+  }
+  h1,
+  h2 {
+    font-size: var(--text-display);
+    margin: 0;
+    max-width: 22ch;
+  }
+  .soft-ink {
+    display: block;
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  }
+  .tag {
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-card) 55%, transparent);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  .ticker {
+    display: inline-block;
+    height: 1.15em;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .ticker-track {
+    display: flex;
+    flex-direction: column;
+  }
+  .ticker-track span {
+    height: 1.15em;
+    line-height: 1.15em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker-track {
+      animation: tick 12.5s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+    }
+  }
+  /* 5 words, each held for a beat, then a slide. The 6th row repeats the first so the loop is seamless. */
+  @keyframes tick {
+    0%, 16% { transform: translateY(0); }
+    20%, 36% { transform: translateY(-1.15em); }
+    40%, 56% { transform: translateY(-2.3em); }
+    60%, 76% { transform: translateY(-3.45em); }
+    80%, 96% { transform: translateY(-4.6em); }
+    100% { transform: translateY(-5.75em); }
+  }
+</style>

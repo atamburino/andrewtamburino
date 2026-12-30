@@ -5,32 +5,43 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <p>© {year} {site.name}</p>
+  <a class="name" href="/">{site.name}</a>
+  <span class="rule" aria-hidden="true"></span>
   <nav aria-label="Elsewhere">
     {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <span>© {year}</span>
   </nav>
 </footer>
 
 <style>
   .site-footer {
     display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
     margin-top: var(--space-16);
     padding-block: var(--space-8);
-    border-top: 1px solid var(--color-border);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
+    flex-wrap: wrap;
   }
-  p {
-    margin: 0;
+  .name {
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .rule {
+    flex: 1;
+    min-width: 2rem;
+    height: 1px;
+    background: var(--color-border);
   }
   nav {
     display: flex;
-    gap: var(--space-4);
+    gap: var(--space-6);
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
   }
   nav a {
-    color: var(--color-muted);
+    text-decoration: none;
   }
 </style>

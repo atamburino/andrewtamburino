@@ -6,7 +6,19 @@ import { getPosts } from '@features/blog/posts';
 const posts = await getPosts();
 ---
 
-<Base title="Writing" description="Posts by Andrew Tamburino.">
-  <h1>Writing</h1>
+<Base title="Writing" description="Posts by Andrew Tamburino." width="wide">
+  <h1 class="rise">
+    Writing
+    <span class="soft">Notes on testing, front ends and what I'm learning.</span>
+  </h1>
   <PostList posts={posts} />
 </Base>
+
+<style>
+  h1 {
+    padding: var(--space-12) var(--space-2) 0;
+  }
+  h1 .soft {
+    display: block;
+  }
+</style>

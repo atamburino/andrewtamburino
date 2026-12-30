@@ -1,16 +1,19 @@
 /* Design tokens. Change the look here; features only use these variables. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
 :root {
   color-scheme: light dark;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --text-xs: 0.78rem;
-  --text-sm: 0.9rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
-  --text-xl: 1.6rem;
-  --text-2xl: 2.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+  --text-display: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -21,24 +24,45 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  --radius: 10px;
-  --measure: 42rem;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --wide: 78rem;
+  --measure: 40rem;
 
-  --color-bg: #fbfbfa;
-  --color-surface: #f1f1ee;
-  --color-text: #1b1b1a;
-  --color-muted: #6b6b66;
-  --color-border: #e2e2dd;
-  --color-accent: #2f6fdf;
+  --color-bg: #f4f4f1;
+  --color-card: #ffffff;
+  --color-text: #161614;
+  --color-muted: #8b8b85;
+  --color-border: #e3e3de;
+  --color-accent: #e4572e;
+  --color-pill: #161614;
+  --color-pill-text: #f4f4f1;
+
+  /* The soft gradient field used for feature cards. */
+  --gradient-field:
+    radial-gradient(at 12% 8%, #8fd6c8 0, transparent 55%),
+    radial-gradient(at 88% 18%, #a3b8f8 0, transparent 52%),
+    radial-gradient(at 82% 96%, #f6a273 0, transparent 55%),
+    radial-gradient(at 8% 92%, #cfdcf4 0, transparent 50%),
+    #b9c9ef;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #111110;
-    --color-surface: #1c1c1a;
-    --color-text: #ededea;
-    --color-muted: #a1a19b;
-    --color-border: #2c2c29;
-    --color-accent: #7aa7ff;
+    --color-bg: #0e0e0d;
+    --color-card: #191917;
+    --color-text: #ecece8;
+    --color-muted: #8f8f89;
+    --color-border: #2a2a27;
+    --color-accent: #ff7a4d;
+    --color-pill: #ecece8;
+    --color-pill-text: #121211;
+    --gradient-field:
+      radial-gradient(at 12% 8%, #1f6b63 0, transparent 55%),
+      radial-gradient(at 88% 18%, #34428f 0, transparent 52%),
+      radial-gradient(at 82% 96%, #a9532c 0, transparent 55%),
+      radial-gradient(at 8% 92%, #263654 0, transparent 50%),
+      #1d2540;
   }
 }

@@ -7,9 +7,11 @@ import { site } from '../site';
 interface Props {
   title?: string;
   description?: string;
+  /** 'wide' for card layouts, 'narrow' for reading. */
+  width?: 'wide' | 'narrow';
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, width = 'narrow' } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -32,9 +34,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <div class="container">
+    <div class="frame">
       <Header />
-      <main>
+      <main class:list={[width]}>
         <slot />
       </main>
       <Footer />
@@ -43,9 +45,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 </html>
 
 <style>
-  .container {
+  .frame {
+    max-width: var(--wide);
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-16));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+  }
+  main.narrow {
     max-width: var(--measure);
     margin-inline: auto;
-    padding-inline: var(--space-6);
+    padding-top: var(--space-12);
   }
 </style>

@@ -5,9 +5,20 @@ import { Content, frontmatter } from './about.md';
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description}>
-  <h1>Hi, I'm Andrew.</h1>
-  <div class="prose">
-    <Content />
+  <div class="rise">
+    <h1>
+      Hi, I'm Andrew.
+      <span class="soft">SDET turned software engineer.</span>
+    </h1>
+    <div class="prose">
+      <Content />
+    </div>
+    <ConnectLinks />
   </div>
-  <ConnectLinks />
 </Base>
+
+<style>
+  h1 .soft {
+    display: block;
+  }
+</style>

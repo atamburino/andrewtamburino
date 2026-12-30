@@ -11,37 +11,39 @@ const { title, description, date, tags, placeholder } = post.data;
 ---
 
 <Base title={title} description={description}>
-  <article class="post">
+  <article class="post rise">
     <header>
-      <p class="meta">
+      <h1>
+        {title}
+        <span class="soft">{description}</span>
+      </h1>
+      <p class="mono">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        {tags.length > 0 && <span>· {tags.join(', ')}</span>}
+        {tags.length > 0 && <span> · {tags.join(' · ')}</span>}
+        {placeholder && <span class="badge">Placeholder copy</span>}
       </p>
-      <h1>{title}</h1>
-      {placeholder && <p class="badge">Placeholder copy. Andy's real post goes here.</p>}
     </header>
     <div class="prose">
       <slot />
     </div>
     <footer>
-      <a href="/writing/">← All writing</a>
+      <a class="pill" href="/writing/">← All writing</a>
     </footer>
   </article>
 </Base>
 
 <style>
-  .meta {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-muted);
-    margin: 0;
+  h1 .soft {
+    display: block;
   }
-  h1 {
-    margin-top: var(--space-2);
+  header .mono {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0 0 var(--space-12);
   }
   footer {
-    margin-top: var(--space-8);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-12);
   }
 </style>
