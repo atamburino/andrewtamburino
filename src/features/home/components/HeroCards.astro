@@ -11,9 +11,19 @@ interface Props {
 
 const { latest } = Astro.props;
 
-// Who Andrew is, one at a time. Keep it at five so the ticker keyframes line up.
-const words = ['father.', 'software engineer.', 'tester.', 'gamer.', 'grad student.'];
+// Who Andrew is, one at a time. Add or remove words freely: the ticker timing is built from this list.
+const words = ['father.', 'software engineer.', 'tester.', 'speaker.', 'gamer.', 'grad student.'];
+
+// Each word holds for most of its slot, then slides up. The extra last row repeats the first word so the loop is seamless.
+const slot = 100 / words.length;
+const steps = words
+  .map((_, i) => `${(i * slot).toFixed(2)}%, ${(i * slot + slot * 0.8).toFixed(2)}% { transform: translateY(-${(i * 1.15).toFixed(2)}em); }`)
+  .join(' ');
+const tickerKeyframes = `@keyframes tick { ${steps} 100% { transform: translateY(-${(words.length * 1.15).toFixed(2)}em); } }
+@media (prefers-reduced-motion: no-preference) { .ticker-track { animation: tick ${words.length * 2.5}s cubic-bezier(0.7, 0, 0.3, 1) infinite; } }`;
 ---
+
+<style set:html={tickerKeyframes}></style>
 
 <section class="hero">
   {
@@ -124,19 +134,5 @@ const words = ['father.', 'software engineer.', 'tester.', 'gamer.', 'grad stude
     white-space: nowrap;
     height: 1.15em;
     line-height: 1.15em;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .ticker-track {
-      animation: tick 12.5s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-    }
-  }
-  /* 5 words, each held for a beat, then a slide. The 6th row repeats the first so the loop is seamless. */
-  @keyframes tick {
-    0%, 16% { transform: translateY(0); }
-    20%, 36% { transform: translateY(-1.15em); }
-    40%, 56% { transform: translateY(-2.3em); }
-    60%, 76% { transform: translateY(-3.45em); }
-    80%, 96% { transform: translateY(-4.6em); }
-    100% { transform: translateY(-5.75em); }
   }
 </style>
