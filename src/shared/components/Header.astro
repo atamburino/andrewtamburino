@@ -1,11 +1,12 @@
 ---
 import { site } from '../site';
+import Wordmark from './Wordmark.astro';
 
 const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <a class="name" href="/">{site.name}</a>
+  <Wordmark />
   <nav aria-label="Main">
     {
       site.nav.map((item) => (
@@ -24,16 +25,6 @@ const path = Astro.url.pathname;
     align-items: center;
     gap: var(--space-4);
     padding-block: var(--space-8);
-  }
-  .name {
-    font-weight: 600;
-    font-style: italic;
-    letter-spacing: -0.03em;
-    font-size: 1.2rem;
-    text-decoration: none;
-  }
-  .name:hover {
-    color: inherit;
   }
   nav {
     display: flex;

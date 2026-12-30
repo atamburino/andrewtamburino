@@ -2,6 +2,8 @@
 export const site = {
   name: 'Andrew Tamburino',
   shortName: 'Andrew',
+  // The wordmark in the header and footer.
+  handle: 'andrew_tamburino',
   description: 'Software engineer and SDET turned builder. Writing, wallpapers and the things I make.',
   url: 'https://andrewtamburino.com',
   nav: [
