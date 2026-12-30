@@ -9,9 +9,11 @@ interface Props {
   description?: string;
   /** 'wide' for card layouts, 'narrow' for reading. */
   width?: 'wide' | 'narrow';
+  /** Keep this page out of search results. */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, width = 'narrow' } = Astro.props;
+const { title, description = site.description, width = 'narrow', noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -24,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />

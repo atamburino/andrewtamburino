@@ -1,6 +1,7 @@
 ---
 import Base from '@shared/layouts/Base.astro';
 import { formatDate, type PostEntry } from './posts';
+import SubscribeForm from '@features/newsletter/components/SubscribeForm.astro';
 
 interface Props {
   post: PostEntry;
@@ -26,6 +27,7 @@ const { title, description, date, tags, placeholder } = post.data;
     <div class="prose">
       <slot />
     </div>
+    <SubscribeForm />
     <footer>
       <a class="pill" href="/writing/">← All writing</a>
     </footer>
@@ -44,6 +46,6 @@ const { title, description, date, tags, placeholder } = post.data;
     margin: 0 0 var(--space-12);
   }
   footer {
-    margin-top: var(--space-12);
+    margin-top: var(--space-8);
   }
 </style>

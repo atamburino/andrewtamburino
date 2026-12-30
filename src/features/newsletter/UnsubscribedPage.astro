@@ -1,0 +1,31 @@
+---
+import Base from '@shared/layouts/Base.astro';
+---
+
+<Base title="Unsubscribed" description="Email subscription settings." noindex>
+  <h1 data-reveal>
+    <span id="unsub-title">You're unsubscribed.</span>
+    <span class="soft" id="unsub-line">You won't get any more emails from me. Thanks for reading.</span>
+  </h1>
+  <p><a class="pill" href="/writing/">Read the writing</a></p>
+</Base>
+
+<script>
+  // /api/unsubscribe sends people here, adding ?status=invalid or ?status=error when it couldn't unsubscribe them.
+  const status = new URLSearchParams(location.search).get('status');
+  const title = document.getElementById('unsub-title');
+  const line = document.getElementById('unsub-line');
+  if (title && line && status === 'invalid') {
+    title.textContent = "That link didn't work.";
+    line.textContent = "It may be old, or you're already unsubscribed. Reply to any email and I'll take you off by hand.";
+  } else if (title && line && status === 'error') {
+    title.textContent = 'Something went wrong.';
+    line.textContent = 'Please try the link again in a minute.';
+  }
+</script>
+
+<style>
+  h1 .soft {
+    display: block;
+  }
+</style>

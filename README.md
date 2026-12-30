@@ -22,6 +22,9 @@ src/
       posts.ts            getPosts(), URLs, date format
       components/         PostCard, PostList
       PostLayout.astro
+    newsletter/
+      components/         SubscribeForm (posts to functions/api/subscribe.ts)
+      UnsubscribedPage.astro
     contact/
       ContactPage.astro
       components/         ContactForm (posts to functions/api/contact.ts)
@@ -48,18 +51,30 @@ Posts with `placeholder: true` show a "Draft" badge. Posts with `draft: true` on
 
 ## Contact form
 
-`/contact/` posts to a Cloudflare Pages Function in `functions/api/contact.ts`. It checks Cloudflare Turnstile and a hidden honeypot field, then emails the message through Cloudflare Email Service, with the visitor's address as reply-to. Nothing secret is in the code. Set these in Cloudflare Pages > Settings:
+`/contact/` posts to a Cloudflare Pages Function in `functions/api/contact.ts`. It checks Cloudflare Turnstile and a hidden honeypot field, then emails the message with the visitor's address as reply-to. Nothing secret is in the code. Set these in Cloudflare Pages > Settings:
 
 | Setting                      | What it is                                                                              |
 | ---------------------------- | --------------------------------------------------------------------------------------- |
-| `TURNSTILE_SECRET_KEY`       | Turnstile secret key (encrypt it). The public site key is already in `ContactForm.astro`. |
-| `CONTACT_TO_EMAIL`           | The inbox messages go to. On the Workers Free plan it must be a verified destination address. |
-| `CONTACT_FROM_EMAIL`         | Optional. Defaults to `contact@andrewtamburino.com`; the domain must be onboarded for Email Sending. |
-| `EMAIL` (binding)            | A `send_email` binding, if Pages offers one for the project. Used first when present.    |
-| `CF_ACCOUNT_ID`              | Cloudflare account ID, for the REST fallback when there's no `EMAIL` binding.            |
-| `CF_EMAIL_API_TOKEN`         | API token with **Email Sending: Edit** (encrypt it), for the REST fallback.              |
+| `TURNSTILE_SECRET_KEY`       | Turnstile secret key (encrypt it). The public site key is in `src/shared/turnstile.ts`. |
+| `CONTACT_MAILER` (service binding) | Preferred. A small Worker with a `send_email` binding locked to the verified inbox. The function sends it `POST { subject, text, replyTo }` and expects a 2xx when the mail went out. |
+| `EMAIL` (binding)            | Fallback, if Pages ever accepts a `send_email` binding. Needs `CONTACT_TO_EMAIL`.        |
+| `CF_ACCOUNT_ID` + `CF_EMAIL_API_TOKEN` | Fallback through the Email Sending REST API (token needs **Email Sending: Edit**). Needs `CONTACT_TO_EMAIL`. |
+| `CONTACT_FROM_EMAIL`         | Optional sender for the fallbacks. Defaults to `contact@andrewtamburino.com`.           |
 
-Until `CONTACT_TO_EMAIL` and one way to send are set, the form shows a friendly "not set up yet" note instead of sending.
+Until one way to send is set, the form shows a friendly "not set up yet" note instead of sending.
+
+## Newsletter ("Get new posts by email")
+
+Phase 1 (live, free): a signup box at the end of every post and on the Writing page (`src/features/newsletter/`). It posts to `functions/api/subscribe.ts`, which checks Turnstile and a honeypot, then saves the address to the D1 database `andrewtamburino-subscribers` (bound to the Pages project as `DB`) with status `pending` and random tokens. Signing up twice changes nothing; signing up again after unsubscribing sets the address back to `pending` with new tokens. `functions/api/unsubscribe.ts?token=...` marks an address `unsubscribed` and shows `/unsubscribed/` (GET from an email link, POST for one-click unsubscribe in mail apps). The schema is in `migrations/0001_subscribers.sql`.
+
+No email goes out yet. On the Workers Free plan, Cloudflare Email Service only sends to your own verified addresses.
+
+Phase 2 (needs the Workers Paid plan, $5 a month, which includes 3,000 emails a month):
+
+1. **Confirm emails:** after signup, send a "click to confirm" email with `confirm_token`, add `functions/api/confirm.ts` to set `status = 'confirmed'` and `confirmed_at`, and change the success message to "Check your inbox to confirm."
+2. **Send new posts:** a cron Worker reads `/rss.xml`, finds posts not in `sent_posts`, emails every `confirmed` subscriber (at most 50 recipients per message, so send one message per subscriber), then records the post URL in `sent_posts`.
+3. **Unsubscribe headers:** every newsletter email carries `List-Unsubscribe: <https://andrewtamburino.com/api/unsubscribe?token=...>` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, plus the unsubscribe link in the body.
+4. **Mailing address:** add a postal address (a PO box is fine) to the email footer, as US anti-spam law requires for newsletters.
 
 ## Deploy (Cloudflare Pages)
 

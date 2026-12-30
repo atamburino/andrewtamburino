@@ -1,0 +1,140 @@
+---
+// "Get new posts by email". Posts to the Pages Function at /api/subscribe (functions/api/subscribe.ts),
+// which saves the address to the D1 subscriber list. Spam protection: Turnstile plus a hidden honeypot.
+import { turnstileSiteKey } from '@shared/turnstile';
+---
+
+<section class="card subscribe" aria-labelledby="subscribe-title">
+  <h2 id="subscribe-title">Get new posts by email</h2>
+  <p class="soft-line">One email when I publish something new. Unsubscribe anytime.</p>
+  <form id="subscribe-form" method="post" action="/api/subscribe" novalidate>
+    <div class="row">
+      <label class="sr-only" for="subscribe-email">Email address</label>
+      <input
+        id="subscribe-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        required
+        maxlength="200"
+        aria-describedby="subscribe-status"
+      />
+      <button class="pill" type="submit">Subscribe</button>
+    </div>
+    <!-- Honeypot: people never see this field, bots tend to fill it in. -->
+    <div class="hp" aria-hidden="true">
+      <label for="subscribe-company">Company</label>
+      <input id="subscribe-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-size="flexible"></div>
+    <p class="status" id="subscribe-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const form = document.getElementById('subscribe-form') as HTMLFormElement | null;
+  const status = document.getElementById('subscribe-status');
+  const input = document.getElementById('subscribe-email') as HTMLInputElement | null;
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status || !input) return;
+    if (input.value.trim() === '' || !input.checkValidity()) {
+      input.setAttribute('aria-invalid', 'true');
+      status.textContent = 'Add a valid email address first.';
+      return;
+    }
+    input.setAttribute('aria-invalid', 'false');
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    button.disabled = true;
+    status.textContent = 'Adding you…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok) {
+        form.reset();
+        status.textContent = "You're on the list. You'll get an email when I post something new.";
+      } else {
+        status.textContent = result.error ?? "Something went wrong and you weren't added. Please try again.";
+      }
+    } catch {
+      status.textContent = "Couldn't reach the server, so you weren't added. Please try again.";
+    } finally {
+      button.disabled = false;
+      (window as any).turnstile?.reset?.();
+    }
+  });
+</script>
+
+<style>
+  .subscribe {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(var(--space-6), 3vw, var(--space-8));
+    margin-top: var(--space-12);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .soft-line {
+    margin: 0;
+    color: var(--color-muted);
+  }
+  form {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .row {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  input[type='email'] {
+    flex: 1 1 14rem;
+    min-width: 0;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 0.65rem 1rem;
+  }
+  input[type='email']:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+  [aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  button.pill {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--text-sm);
+  }
+  button.pill:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .status {
+    margin: 0;
+    min-height: 1.2em;
+    color: var(--color-muted);
+  }
+</style>

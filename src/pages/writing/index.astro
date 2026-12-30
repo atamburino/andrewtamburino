@@ -2,6 +2,7 @@
 import Base from '@shared/layouts/Base.astro';
 import PostList from '@features/blog/components/PostList.astro';
 import { getPosts } from '@features/blog/posts';
+import SubscribeForm from '@features/newsletter/components/SubscribeForm.astro';
 
 const posts = await getPosts();
 ---
@@ -12,6 +13,7 @@ const posts = await getPosts();
     <span class="soft">Notes on testing, front ends and what I'm learning.</span>
   </h1>
   <PostList posts={posts} />
+  <SubscribeForm />
 </Base>
 
 <style>
