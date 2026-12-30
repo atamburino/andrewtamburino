@@ -1,0 +1,18 @@
+---
+import PostCard from './PostCard.astro';
+import type { PostEntry } from '../posts';
+
+interface Props {
+  posts: PostEntry[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 ? <p class="empty">Nothing here yet.</p> : <div>{posts.map((post) => <PostCard post={post} />)}</div>}
+
+<style>
+  .empty {
+    color: var(--color-muted);
+  }
+</style>

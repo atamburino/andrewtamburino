@@ -1,0 +1,12 @@
+---
+import Base from '@shared/layouts/Base.astro';
+import PostList from '@features/blog/components/PostList.astro';
+import { getPosts } from '@features/blog/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Writing" description="Posts by Andrew Tamburino.">
+  <h1>Writing</h1>
+  <PostList posts={posts} />
+</Base>

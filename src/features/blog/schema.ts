@@ -1,0 +1,15 @@
+import { z } from 'astro/zod';
+
+// Every blog post must have these fields, or the build fails.
+export const postSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  date: z.coerce.date(),
+  tags: z.array(z.string()).default([]),
+  // Hidden from the live site when true.
+  draft: z.boolean().default(false),
+  // Marks starter copy that still needs Andy's real words.
+  placeholder: z.boolean().default(false),
+});
+
+export type Post = z.infer<typeof postSchema>;

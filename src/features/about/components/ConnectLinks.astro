@@ -1,0 +1,26 @@
+---
+import { site } from '@shared/site';
+---
+
+<section class="connect">
+  <h2>Find me</h2>
+  <ul>
+    {site.links.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
+  </ul>
+  <!-- Placeholder: add public/resume.pdf, then link it here for recruiters. -->
+  <p class="resume">Resume PDF coming soon.</p>
+</section>
+
+<style>
+  .connect ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  .resume {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+</style>
