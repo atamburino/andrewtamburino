@@ -48,17 +48,18 @@ Posts with `placeholder: true` show a "Draft" badge. Posts with `draft: true` on
 
 ## Contact form
 
-`/contact/` posts to a Cloudflare Pages Function in `functions/api/contact.ts`, which checks Cloudflare Turnstile and emails the message through [Resend](https://resend.com). Nothing secret is in the code. Set these in Cloudflare Pages > Settings > Environment variables:
+`/contact/` posts to a Cloudflare Pages Function in `functions/api/contact.ts`. It checks Cloudflare Turnstile and a hidden honeypot field, then emails the message through Cloudflare Email Service, with the visitor's address as reply-to. Nothing secret is in the code. Set these in Cloudflare Pages > Settings:
 
-| Variable                     | What it is                                                        |
-| ---------------------------- | ----------------------------------------------------------------- |
-| `PUBLIC_TURNSTILE_SITE_KEY`  | Optional. Turnstile site key; the live key is already the default in `ContactForm.astro` |
-| `TURNSTILE_SECRET_KEY`       | Turnstile secret key (encrypt it)                                 |
-| `RESEND_API_KEY`             | Resend API key (encrypt it)                                       |
-| `CONTACT_TO_EMAIL`           | The inbox messages go to                                          |
-| `CONTACT_FROM_EMAIL`         | Sender on a domain verified in Resend, like `Website <hello@andrewtamburino.com>` |
+| Setting                      | What it is                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| `TURNSTILE_SECRET_KEY`       | Turnstile secret key (encrypt it). The public site key is already in `ContactForm.astro`. |
+| `CONTACT_TO_EMAIL`           | The inbox messages go to. On the Workers Free plan it must be a verified destination address. |
+| `CONTACT_FROM_EMAIL`         | Optional. Defaults to `contact@andrewtamburino.com`; the domain must be onboarded for Email Sending. |
+| `EMAIL` (binding)            | A `send_email` binding, if Pages offers one for the project. Used first when present.    |
+| `CF_ACCOUNT_ID`              | Cloudflare account ID, for the REST fallback when there's no `EMAIL` binding.            |
+| `CF_EMAIL_API_TOKEN`         | API token with **Email Sending: Edit** (encrypt it), for the REST fallback.              |
 
-Until they're set, the form shows a friendly "not set up yet" message instead of sending. A hidden honeypot field also drops simple bots.
+Until `CONTACT_TO_EMAIL` and one way to send are set, the form shows a friendly "not set up yet" note instead of sending.
 
 ## Deploy (Cloudflare Pages)
 
